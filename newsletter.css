@@ -28,6 +28,20 @@ html {
     font-size: 19px;
 }
 
+.game-container {
+    text-align: center;
+    margin: 40px auto;
+    max-width: 900px;
+}
+
+#game-board {
+    width: 100%;
+    height: 450px;
+    background: black;
+    border: 2px solid #444;
+    display: block;
+}
+
 /* =========================================================
    ΦΟΝΤΟΣ — δεν χρησιμοποιούμε πια το img/bg.jpg εδώ
    ========================================================= */
@@ -116,10 +130,30 @@ html {
     filter: brightness(0) invert(1);
     opacity: 0.14;
 }
-.nl-screw--tl { top: 12px; left: 12px; transform: rotate(40deg); }
-.nl-screw--tr { top: 12px; right: 12px; transform: rotate(70deg); }
-.nl-screw--bl { bottom: 12px; left: 12px; transform: rotate(25deg); }
-.nl-screw--br { bottom: 12px; right: 12px; transform: rotate(33deg); }
+
+.nl-screw--tl {
+    top: 12px;
+    left: 12px;
+    transform: rotate(40deg);
+}
+
+.nl-screw--tr {
+    top: 12px;
+    right: 12px;
+    transform: rotate(70deg);
+}
+
+.nl-screw--bl {
+    bottom: 12px;
+    left: 12px;
+    transform: rotate(25deg);
+}
+
+.nl-screw--br {
+    bottom: 12px;
+    right: 12px;
+    transform: rotate(33deg);
+}
 
 .nl-gear {
     width: 32px;
@@ -127,7 +161,10 @@ html {
     filter: brightness(0) invert(1) drop-shadow(0 0 4px rgba(111, 155, 207, 0.35));
     opacity: 0.62;
 }
-.nl-gear--right { transform: scaleX(-1); }
+
+.nl-gear--right {
+    transform: scaleX(-1);
+}
 
 /* --- επικεφαλίδα τεύχους --- */
 .nl-kicker {
@@ -167,7 +204,11 @@ html {
     border-radius: 6px;
     box-shadow: inset 0 1px 0 var(--highlight);
 }
-.nl-meta div { min-width: 140px; }
+
+.nl-meta div {
+    min-width: 140px;
+}
+
 .nl-meta dt {
     font-family: "Play", Arial, sans-serif;
     font-size: 0.72rem;
@@ -175,6 +216,7 @@ html {
     text-transform: uppercase;
     color: var(--muted);
 }
+
 .nl-meta dd {
     margin: 2px 0 0;
     font-weight: 700;
@@ -225,12 +267,14 @@ html {
     margin: 0 0 12px;
     padding-left: 20px;
 }
+
 .nl-steps li,
 .nl-news li,
 .nl-next li {
     margin: 0 0 10px;
     line-height: 1.55;
 }
+
 .nl-steps li::marker {
     color: var(--blue);
     font-weight: 700;
@@ -254,8 +298,15 @@ html {
     border-radius: 8px;
     box-shadow: inset 0 1px 0 var(--highlight);
 }
-.nl-next h3.nl-h3 { margin-top: 0; }
-.nl-cta a { color: var(--blue-soft); font-weight: 700; }
+
+.nl-next h3.nl-h3 {
+    margin-top: 0;
+}
+
+.nl-cta a {
+    color: var(--blue-soft);
+    font-weight: 700;
+}
 
 .nl-issue p.nl-signoff {
     margin-top: 26px;
@@ -286,6 +337,7 @@ html {
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
 }
+
 .nl-card {
     display: flex;
     flex-direction: column;
@@ -299,11 +351,13 @@ html {
     box-shadow: inset 0 1px 0 var(--highlight);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
 .nl-card:hover {
     transform: translateY(-3px);
     border-color: var(--blue-deep);
     box-shadow: 0 8px 18px rgba(111, 155, 207, 0.18);
 }
+
 .nl-card-kicker {
     font-family: "Play", Arial, sans-serif;
     font-size: 0.75rem;
@@ -311,7 +365,12 @@ html {
     text-transform: uppercase;
     color: var(--blue-soft);
 }
-.nl-card strong { font-size: 1.05rem; color: var(--text-strong); }
+
+.nl-card strong {
+    font-size: 1.05rem;
+    color: var(--text-strong);
+}
+
 .nl-card-more {
     margin-top: auto;
     color: var(--blue-soft);
@@ -328,12 +387,17 @@ html {
     border-top: 1px solid var(--line);
     box-shadow: inset 0 1px 0 var(--highlight);
 }
+
 .nl-page footer p {
     margin: 6px 0;
     font: 0.92rem/1.6 "Noto Sans Display", Arial, sans-serif;
     color: var(--muted);
 }
-.nl-page footer a { color: var(--blue-soft); }
+
+.nl-page footer a {
+    color: var(--blue-soft);
+}
+
 .nl-page footer img {
     filter: grayscale(1) brightness(1.9) opacity(0.82);
 }
@@ -346,6 +410,7 @@ html {
     overflow: hidden;
     margin-bottom: 1.65rem;
 }
+
 .nl-figures img {
     height: 100%;
     width: auto;
@@ -374,7 +439,9 @@ html {
     height: auto;
 }
 
-.nl-explain-row p { margin: 0; }
+.nl-explain-row p {
+    margin: 0;
+}
 
 .nl-explain-title {
     margin: 0 0 4px;
@@ -386,23 +453,39 @@ html {
 }
 
 @media (max-width: 700px) {
-    .nl-explain-row { grid-template-columns: 1fr; gap: 8px; }
+    .nl-explain-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
 }
 
 /* =========================================================
    ΜΙΚΡΕΣ ΟΘΟΝΕΣ
    ========================================================= */
 @media (max-width: 768px) {
-    .nl-page .nl-issue { padding: 28px 18px; }
-    .nl-meta { flex-direction: column; gap: 10px; }
-    .nl-screw { display: none; }
-    .nl-gear { width: 24px; }
+    .nl-page .nl-issue {
+        padding: 28px 18px;
+    }
+
+    .nl-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .nl-screw {
+        display: none;
+    }
+
+    .nl-gear {
+        width: 24px;
+    }
 }
 
 /* =========================================================
    ΕΚΤΥΠΩΣΗ / PDF — εδώ επανερχόμαστε σε ανοιχτό για χαρτί
    ========================================================= */
 @media print {
+
     nav,
     .nl-archive,
     .nl-screw,
@@ -410,10 +493,12 @@ html {
     .nl-cta {
         display: none !important;
     }
+
     .nl-page {
         background: #fff;
         color: #111;
     }
+
     .nl-page * {
         color: #111 !important;
         background-color: transparent !important;
@@ -421,10 +506,12 @@ html {
         filter: none !important;
         text-shadow: none !important;
     }
+
     .nl-page header,
     .nl-page footer {
         border-color: #ccc !important;
     }
+
     .nl-page .nl-issue {
         padding: 0;
         border: 0;
