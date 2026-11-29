@@ -53,7 +53,7 @@ nav {
         0.5px 0.5px 0 #000000;
     overflow-x: auto;
     white-space: nowrap;
-    transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1);
+    /* transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1); */
     top: 0;
     position: sticky;
     z-index: 10;
