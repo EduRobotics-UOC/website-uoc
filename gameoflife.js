@@ -1,8 +1,13 @@
 const canvas = document.getElementById("game-board");
 const ctx = canvas.getContext("2d");
+const startStopBtn = document.getElementById("start-stop-btn");
+const resetBtn = document.getElementById("reset-btn");
 
 const CELL_SIZE = 10;
+const SPEED = 150;
 let cols, rows, grid;
+let running = false;
+let timerId = null;
 
 function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
@@ -13,6 +18,10 @@ function resizeCanvas() {
     grid = Array.from({ length: cols }, () => new Array(rows).fill(0));
 
     console.log(canvas.width, canvas.height, cols, rows);
+}
+
+function emptyGrid() {
+    return Array.from({ length: cols }, () => new Array(rows).fill(0));
 }
 
 function countNeighbors(x, y) {
@@ -27,7 +36,7 @@ function countNeighbors(x, y) {
 }
 
 function nextGeneration() {
-    const newGrid = Array.from({ length: cols }, () => new Array(rows).fill(0));
+    const newGrid = emptyGrid();
     for (let x = 0; x < cols; x++) {
         for (let y = 0; y < rows; y++) {
             const n = countNeighbors(x, y);
@@ -51,26 +60,50 @@ function draw() {
     }
 }
 
-// Το κλικ βάζει ένα R-pentomino που εξελίσσεται για πολλές γενιές
-const SHAPE = [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]];
+function startSimulation() {
+    if (timerId !== null) return;
+    timerId = setInterval(() => {
+        nextGeneration();
+        draw();
+    }, SPEED);
+}
 
+function stopSimulation() {
+    clearInterval(timerId);
+    timerId = null;
+}
+
+function updateStartStopButton() {
+    startStopBtn.textContent = running ? "Stop" : "Start";
+}
+
+startStopBtn.addEventListener("click", () => {
+    running = !running;
+    if (running) startSimulation();
+    else stopSimulation();
+    updateStartStopButton();
+});
+
+resetBtn.addEventListener("click", () => {
+    running = false;
+    stopSimulation();
+    grid = emptyGrid();
+    draw();
+    updateStartStopButton();
+});
+
+// Κλικ σε κύτταρο: αν είναι ζωντανό σβήνει, αν είναι νεκρό ανάβει.
 canvas.addEventListener("click", (event) => {
     const rect = canvas.getBoundingClientRect();
     const cx = Math.floor((event.clientX - rect.left) / CELL_SIZE);
     const cy = Math.floor((event.clientY - rect.top) / CELL_SIZE);
 
-    for (const [dx, dy] of SHAPE) {
-        const x = (cx + dx - 1 + cols) % cols;
-        const y = (cy + dy - 1 + rows) % rows;
-        grid[x][y] = 1;
+    if (cx >= 0 && cx < cols && cy >= 0 && cy < rows) {
+        grid[cx][cy] = grid[cx][cy] ? 0 : 1;
+        draw();
     }
-    draw();
 });
 
 resizeCanvas();
 draw();
-
-setInterval(() => {
-    nextGeneration();
-    draw();
-}, 150);
+updateStartStopButton();
