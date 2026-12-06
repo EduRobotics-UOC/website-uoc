@@ -24,6 +24,15 @@ function emptyGrid() {
     return Array.from({ length: cols }, () => new Array(rows).fill(0));
 }
 
+function isGridEmpty() {
+    for (let x = 0; x < cols; x++) {
+        for (let y = 0; y < rows; y++) {
+            if (grid[x][y]) return false;
+        }
+    }
+    return true;
+}
+
 function countNeighbors(x, y) {
     let count = 0;
     for (let dx = -1; dx <= 1; dx++) {
@@ -65,6 +74,11 @@ function startSimulation() {
     timerId = setInterval(() => {
         nextGeneration();
         draw();
+        if (isGridEmpty()) {
+            running = false;
+            stopSimulation();
+            updateStartStopButton();
+        }
     }, SPEED);
 }
 
