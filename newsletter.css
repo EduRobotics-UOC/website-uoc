@@ -1,32 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+:root{
+    --hue: 200;
+    --sat: 25%;
+    --satdif: -0%;
+    --lig: 20%;
+    --ligdif: -5%;
+}
 body{
-    background: #1f242c;
+    background: linear-gradient(
+        hsl(
+            var(--hue), 
+            var(--sat), 
+            var(--lig)
+        ), 
+        hsl(
+            var(--hue), 
+            calc(var(--sat) + var(--satdif)), 
+            calc(var(--lig) + var(--ligdif))
+        )
+    );
+    font-size: 19px;
+    font-family: "Manrope";
 }
 section{
-    color: #fff;
-    background: #262c4c;
-    border: 2px solid #9dc0e4;
-    transition: 0s;
-    padding: 1.7em;
-    border-radius: 22px;
-    grid-template-columns: 1fr;
+    color: var(--text-color);
+    background: #aaa3;
+    border: 1px solid #ffffff;
+    padding: 48px;
+    border-radius: 0px;
     text-align: left;
+    max-width: 1000px;
+    margin: auto;
+    font-weight: 400;
+    backdrop-filter: saturate(250%) hue-rotate(15deg);
 }
-p, h2{
-    margin: 0;
+h2{
+    padding: 0;
+    margin-bottom: 16px;
+}
+h3{
+    line-height: 50%;
+    color: #d5d5d5;
 }
 #newsletterNumber{
     color: #fff;
     font-weight: 700;
-    font-size: 1.2em;
-    font-family: "Play";
+    font-size: 24px;
     text-transform: uppercase;
     text-align: center;
+    margin: 0;
 }
 .newsletterTitle{
     color: #fff;
-    font-weight: 700;
-    font-size: 3em;
-    font-family: "Play";
+    font-weight: 800;
+    font-size: 60px;
     text-align: center;
-    border-bottom: 2px solid #9dc0e4;
+    padding-bottom: 5px;
+}
+.block{
+
+}
+hr{
+    color: #fff;
+    background-color: #fff;
+}
+img{
+}
+.imageLeft{
+    float: left;
+    margin-right: 16px;
+    margin-top: 8px;
+}
+.imageRight{
+    float: right;
+    margin-left: 16px;
+    margin-top: 8px;
+}
+.inset{
+    padding: 0 1em;
+    mix-blend-mode:luminosity;
+    border: 1px solid #fff;
+    background-color: #aaa3;
 }
