@@ -1,0 +1,308 @@
+#teamcolors{ /* den xrhsimopoieitai ws class einai apla gia ta xrwmata */
+    color: /* HexWizards 2026  Colors */
+    #33512f 
+    #8a9c46
+    #fdc80b
+    ;
+    color: /* Edurobotics Colors */
+    #2163aa
+    #76a1d8
+    ;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+    background-image: url("img/bg_\'\'fixed\'\'_dark.jpg");
+    background-size: 765px;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    ::selection{
+        background:#76a1d8;
+    }
+}
+
+header,
+nav {
+    width: 100%;
+    max-width: 100vw;
+}
+
+header {
+    background: #76a1d8;
+    color: #fbfbfb;
+    padding: 20px 0;
+    text-align: center;
+    font-family: "Play", sans-serif;
+}
+
+header h1 {
+    margin: 0;
+    color: #2163aa;
+    font-size: 230%;
+}
+
+h2 {
+    text-align: center;
+    font-family: "Noto Sans Display", sans-serif;
+    margin: 15px;
+}
+
+nav {
+    background: rgb(33, 99, 170);
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    border-top: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    text-shadow: -0.5px -0.5px 0 #000000,
+        0.5px -0.5px 0 #000000,
+        -0.5px 0.5px 0 #000000,
+        0.5px 0.5px 0 #000000;
+    overflow-x: auto;
+    white-space: nowrap;
+    /* transition: all 0.4s cubic-bezier(0.42, 0, 0.58, 1); */
+    top: 0;
+    position: sticky;
+    z-index: 10;
+}
+
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+section {
+    position: relative;
+    padding: 50px 10px;
+    max-width: 1000px;
+    width: 70%;
+    margin: 0 auto 20px auto;
+    background-color: #333d;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+    transition: all 0.5s cubic-bezier(0.42, 0, 0.58, 1);
+    margin-bottom: 50px;
+    margin-top: 35px;
+    overflow: hidden;
+    color: #fff;
+    backdrop-filter: blur(7px);
+}
+
+footer {
+    background: #76a1d8;
+    color: black;
+    border: 1px solid #000000;
+    text-align: center;
+}
+
+p {
+    font-size: 108%;
+    margin: 30px;
+    line-height: 38px;
+    font-family: "Play", sans-serif;
+}
+
+h3 {
+    margin-left: 30px;
+    margin-top: 30px;
+    line-height: 38px;
+    font-size: 130%;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid black;
+    margin-top: 5px;
+}
+
+img#robot_pal,
+img#discord,
+img#mail,
+img#insta {
+    vertical-align: middle;
+    padding-right: 2px;
+}
+
+#desepe{
+    width: 60px;
+    vertical-align: middle;
+}
+
+#uoc {
+    border-radius: 50%
+}
+
+#kleo {
+    vertical-align: middle;
+    border-radius: 50%;
+    width: 50px;
+}
+
+#ots {
+    width: 50px;
+    vertical-align: middle;
+}
+
+#forth {
+    width: 90px;
+    vertical-align: middle;
+}
+
+#ftc {
+    width: 250px;
+    margin: 30px;
+    float: left;
+}
+
+
+#screw-tleft {
+    width: 22px;
+    transform: rotate(40deg);
+    position: absolute;
+    top: 10px;
+}
+
+#screw-bleft {
+    width: 22px;
+    transform: rotate(40deg);
+    position: absolute;
+    bottom: 10px;
+}
+
+#screw-topright {
+    width: 22px;
+    transform: rotate(70deg);
+    position: relative;
+    right: 30%;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+#screw-bottomright {
+    width: 22px;
+    transform: rotate(33deg);
+    position: relative;
+    right: 30%;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+#screw-tleft, #screw-bleft, #screw-topright, #screw-bottomright {
+    filter: brightness(40%)
+}
+
+#gear {
+    width: 40px;
+    filter: brightness(87%);
+    vertical-align: middle;
+}
+
+#discord {
+    height: 15px;
+}
+
+#mail {
+    height: 20px;
+}
+
+#insta {
+    height: 24px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    section {
+        width: 90%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 5px 0;
+    }
+
+    header h1 {
+        font-size: 1.3em;
+        padding: 0 10px;
+    }
+
+    p {
+        margin: 15px;
+        line-height: 28px;
+    }
+
+    h2 {
+        font-size: 1.2em;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.photo-gallery-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+/* CSS Grid layout - Προσαρμόζεται αυτόματα ανάλογα με το μέγεθος οθόνης */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Κάρτα εικόνας */
+.photo-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Εικόνες */
+.photo-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Διατηρεί τις αναλογίες και γεμίζει ομοιόμορφα το πλαίσιο */
+    display: block;
+}
+
+/* Λεζάντα κάτω από κάθε φωτογραφία (προαιρετικό) */
+.photo-caption {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #333333;
+    text-align: center;
+    background-color: #fafafa;
+    border-top: 1px solid #f0f0f0;
+}

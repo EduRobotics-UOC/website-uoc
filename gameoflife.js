@@ -74,17 +74,14 @@ function startSimulation() {
     timerId = setInterval(() => {
         nextGeneration();
         draw();
-        if (isGridEmpty()) {
-            running = false;
-            stopSimulation();
-            updateStartStopButton();
-        }
+        running = true;
     }, SPEED);
 }
 
 function stopSimulation() {
     clearInterval(timerId);
     timerId = null;
+    running = false;
 }
 
 function updateStartStopButton() {
@@ -92,13 +89,13 @@ function updateStartStopButton() {
 }
 
 startStopBtn.addEventListener("click", () => {
-    running = !running;
+running = !running;
     if (running) startSimulation();
     else stopSimulation();
     updateStartStopButton();
 });
-
-resetBtn.addEventListener("click", () => {
+    
+    resetBtn.addEventListener("click", () => {
     running = false;
     stopSimulation();
     grid = emptyGrid();
@@ -121,3 +118,16 @@ canvas.addEventListener("click", (event) => {
 resizeCanvas();
 draw();
 updateStartStopButton();
+
+window.addEventListener('keydown', (event) => {
+  // Check for the Spacebar using event.code (recommended) or event.key
+  if (event.code === 'Space') {
+    // Optional: Prevent the default browser behavior (scrolling down the page)
+    event.preventDefault(); 
+    if (running) {
+        stopSimulation();
+    }else{
+        startSimulation();
+    }
+  }
+});
