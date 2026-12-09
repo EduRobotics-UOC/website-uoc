@@ -24,6 +24,15 @@ function emptyGrid() {
     return Array.from({ length: cols }, () => new Array(rows).fill(0));
 }
 
+function isGridEmpty() {
+    for (let x = 0; x < cols; x++) {
+        for (let y = 0; y < rows; y++) {
+            if (grid[x][y]) return false;
+        }
+    }
+    return true;
+}
+
 function countNeighbors(x, y) {
     let count = 0;
     for (let dx = -1; dx <= 1; dx++) {
@@ -50,7 +59,7 @@ function nextGeneration() {
 function draw() {
     ctx.fillStyle = "black";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#00ff66";
+    ctx.fillStyle = "#ffffff";
     for (let x = 0; x < cols; x++) {
         for (let y = 0; y < rows; y++) {
             if (grid[x][y]) {
