@@ -38,14 +38,16 @@
                 <li><a href="#Article_4">Article #4</a></li>
             </ul>
         </div>
-        <hr/>
         <section id="Article_1">
             <div class="block">
                 <h2>Article Title</h2>
                 <!-- This wont stay here it will probably be bottom right of each article im just testing the tag -->
                 <h3>Author: Author <abbr data-tooltip="Author biography when needed Lorem ipsum dolor sit amet, consectetur ad">name</abbr></h3>
                 <p>Πώς είναι δυνατόν ένας κόσμος φτιαχμένος από μαθηματικά;</p>
-                <img class="imageLeft" width="250px" src="./img/ftc2025_2026/first.jpg">
+                <div class="imageLeft" style="width: 320px;">
+                    <img src="https://bigrat.monster/media/perfect.png">
+                    <label>Big Rat :D</label>
+                </div>
                 <p> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id ipsum eu quam tristique rutrum
                     eget eget massa. Suspendisse ultrices accumsan pretium. Duis sit amet elit commodo, vehicula dui sit
                     amet, faucibus felis. Vestibulum commodo libero et lectus molestie, vitae bibendum felis convallis.
@@ -67,7 +69,12 @@
                     justo purus at felis. Sed ultricies dolor ut pharetra aliquam. Donec in facilisis ex. Aenean quam
                     tortor, ullamcorper ut diam a, ultricies ornare justo. Pellentesque id hendrerit risus. Proin a
                     lacinia
-                    nisi.</p>
+                    nisi.
+                </p>
+                <div class="imageRight" style="width: 256px;">
+                    <img src="https://bigrat.monster/media/bigrat.jxl">
+                    <label>This is a label to describe the image above</label>
+                </div>
                 <p>Phasellus quis elementum erat, et euismod magna. Mauris a laoreet libero, et pulvinar lacus. Vivamus
                     cursus mollis ex nec mollis. Suspendisse nisi libero, varius sed consequat vel, malesuada sit amet
                     sem.
@@ -77,17 +84,27 @@
                     sit
                     amet at erat. Phasellus ac eleifend diam. Nulla suscipit pharetra erat, sit amet blandit dolor
                     volutpat
-                    ut.</p>
-                <p>Vivamus elit arcu, auctor ac odio id, tempus auctor mauris. Praesent gravida tristique vehicula.
+                    ut.
+                </p>
+                <p>
+                    Vivamus elit arcu, auctor ac odio id, tempus auctor mauris. Praesent gravida tristique vehicula.
                     Maecenas
                     ut nibh sed neque vestibulum bibendum. Etiam ac odio elit. Ut at felis eget velit mollis varius ut
                     scelerisque leo. Integer id eros laoreet, molestie sem sit amet, dignissim purus. Morbi scelerisque
                     urna
                     nulla, ac sagittis dolor accumsan non. Nullam eu odio arcu. Proin rhoncus metus eros, in hendrerit
-                    neque
+                    nequ
                     finibus nec. Nam mi risus, laoreet ac felis eu, fermentum accumsan urna. Fusce blandit, arcu sit
                     amet
-                    facilisis porttitor, arcu dui feugiat elit, vitae molestie urna orci sit amet sem.</p>
+                    facilisis porttitor, arcu dui feugiat elit, vitae molestie urna orci sit amet sem.
+                </p>
+                <hr />
+                <img class="imageFull" src="./img/Game of Life/Repeater.svg">
+                <hr>
+                <div class="imageCenter">
+                    <img width="256px" src="./img/Game of Life/Example.svg">
+                    <label>This is a label to describe the image above</label>
+                </div>
             </div>
         </section>
         <hr />
@@ -103,6 +120,119 @@
                 <p>Note - TLDR - Conclusion or whatever</p>
             </div>
         </section>
+        <hr>
+        <!-- TOTAL ELEMENT LIST AND ARTICLE LAYOUT -->
+
+
+        <!-- SECTION: The entirety of the article must be contained in this <section> tag, and 
+        the id attribute must contain the article title as well for content links to work. -->
+        <section id="Article_3">
+
+
+            <!-- HEADER 2: Use the <h2> tag for the article's title. -->
+            <h2>Article Title</h2>
+        
+
+            <!-- PARAGRAPH: Use the <p> tag and place the paragraph text inside it. -->
+            <p>Paragraph</p>
+
+
+            <!-- INSET DIV: Use the <div class="inset"> tag to make elements appear in a separate rectangle. -->
+            <div class="inset">         
+                <p>Elevated Text</p>
+            </div>
+            
+            <!-- DIVIDER: Using the <hr> tag will add a horizontal line in the page for separating articles. -->
+            <hr />
+
+
+            <!-- IMAGE LEFT: Use the <div class="imageLeft"> tag to add a floating image to the left of the paragraph. 
+                Images are vertically aligned with the start of the paragraph below them in the HTML document. Width of 
+                the image should be adjusted strictly from within the div tag. -->
+            <!-- Image Source: Change the src inside the <img> tag to the location of the image you want to use. -->  
+            <!-- Image Label: The image label is optional, so it can be removed. -->
+            <div class="imageLeft" style="width: 256px;">
+                <img src="https://bigrat.monster/media/ratequality.png">
+                <label>Optional label for the image</label>
+            </div>
+
+
+            <hr />
+
+
+            <!-- IMAGE RIGHT: Use the <div class="imageLeft"> tag to add a floating image to the right of the paragraph. 
+                Images are vertically aligned with the start of the paragraph below them in the HTML document. Width of 
+                the image should be adjusted strictly from within the div tag. -->
+            <!-- Image Source: Change the src inside the <img> tag to the location of the image you want to use. -->  
+            <!-- Image Label: The image label is optional, so it can be removed. -->
+            <div class="imageRight" style="width: 256px;">
+                <img src="https://bigrat.monster/media/printer1.png">
+                <label>Optional label for the image</label>
+            </div>
+
+
+            <hr />
+
+
+            <!-- IMAGE CENTER: Use the <div class="imageLeft"> tag to add a small image to the center of the page. 
+                No text will be around this image, it will just be on the center of the page. Width of the image should 
+                be adjusted from the width attribute in the <img> tag -->
+            <!-- Image Source: Change the src inside the <img> tag to the location of the image you want to use. -->  
+            <!-- Image Label: The image label is optional, so it can be removed. -->
+            <div class="imageCenter">
+                <img width="256px" src="https://bigrat.monster/media/ratrights.png">
+                <label>Optional label for the image</label>
+            </div>
+
+
+            <hr />
+
+
+            <!-- IMAGE FULL: Use the <img class="imageFull"> tag to place an image that takes the entire width of 
+                the page. Changing the width of this image is not possible. If you'd like to change the width, use the 
+                element above instead. -->
+            <!-- Image Source: Change the src inside the <img> tag to the location of the image you want to use. -->  
+            <!-- Image Label: The image label is optional, so it can be removed. -->
+            <img id="perfect" class="imageFull" src="https://bigrat.monster/media/unpleasantgradient.jpg">
+            <label>Optional label for the image</label>
+
+
+
+            <!-- TEXT TOOLTIP: Shows text when hovered and also adds an underline. To change the tooltip's text,
+                change the text inside the data-tooltip attribute. This can be used wherever, and the <p> tags
+                are not required around it. -->
+            <p><abbr data-tooltip="Tooltip Text">Text</abbr></p>
+
+
+            
+        </section>
+        <script>
+            let rotate = 0
+            function rand(min, max) {
+                return Math.floor(Math.random() * (max-min) + min);
+            }
+            let list = [
+                "hue-rotate(",
+                "sepia(",
+                "grayscale(",
+                "invert(",
+                "blur("
+            ]
+            let units = [
+                "deg)",
+                "%)",
+                "%)",
+                "%)",
+                "px)"
+            ]
+            let randomNum = 0; 
+            function hueRotate() {
+                let img = document.getElementById("perfect")
+                img.style.filter = list[randomNum] + rotate + units[randomNum]
+                rotate++;
+            }
+            setInterval(hueRotate, 10);
+        </script>
     </main>
 </body>
 

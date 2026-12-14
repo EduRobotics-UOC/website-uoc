@@ -2,10 +2,10 @@
 
 :root {
     --hue: 200;
-    --sat: 25%;
+    --sat: 35%;
     --satdif: -0%;
-    --lig: 20%;
-    --ligdif: -5%;
+    --lig: 15%;
+    --ligdif: -1%;
 }
 
 html {
@@ -13,19 +13,25 @@ html {
 }
 
 body {
-    background: linear-gradient(hsl(var(--hue),
-                var(--sat),
-                var(--lig)),
-            hsl(var(--hue),
-                calc(var(--sat) + var(--satdif)),
-                calc(var(--lig) + var(--ligdif))));
+    background: 
+    linear-gradient(
+        hsl(
+            var(--hue),
+            var(--sat),
+            var(--lig)
+        ),
+        hsl(var(--hue),
+            calc(var(--sat) + var(--satdif)),
+            calc(var(--lig) + var(--ligdif))
+        )
+    );
     font-size: 19px;
     font-family: "Manrope";
 }
 
 /* το αλλαξα απο section γιατι ετσι κι αλλιως ειπαμε θα ειναι ενα μεγαλο για να μην γινεται περιπλοκο χωρις λογο*/
 main {
-    color: var(--text-color);
+    color: #fff;
     background: #aaa3;
     border: 1px solid #ffffff;
     padding: 48px;
@@ -39,21 +45,24 @@ main {
 
 h2 {
     padding: 0;
-    margin-bottom: 16px;
-    color: #d5d5d5;
+    margin: 16px 0 ;
+    color: hsl(var(--hue), calc(var(--sat) + 10%), 80%);
+    font-weight: 800;
 }
 
 h3 {
     line-height: 50%;
-    color: #adadad;
+    color: hsl(var(--hue), calc(var(--sat) + 10%), 70%);
 }
-
+p{
+    text-align: justify;
+}
 abbr {
     position: relative;
-    cursor:context-menu;
-
+    cursor: context-menu;
+    
     text-decoration: underline dotted;
-    text-decoration-color: #adadad;
+    text-decoration-color: hsl(var(--hue), calc(var(--sat) + 10%), 70%);
     text-underline-offset: 2px;
 }
 
@@ -65,15 +74,17 @@ abbr::after {
     left: 50%;
     transform: translateX(-50%);
 
-    width: 250px;
+    min-width: 200px;
     padding: 15px;
 
     /* θελει αλλαγη δεν ξερω τι κανω λμαο*/
     background-color:
-            hsl(var(--hue),
+            hsla(var(--hue),
                 calc(var(--sat) + var(--satdif)),
-                calc(var(--lig) + var(--ligdif)));
+                calc(var(--lig) + var(--ligdif)),
+                80%);
 
+    backdrop-filter: blur(1000px);
     border: 1px solid white;
     border-radius: 0;
     color: white;
@@ -124,12 +135,27 @@ abbr:hover::after {
 .block {}
 
 hr {
-    color: #fff;
+    color: hsl(var(--hue), calc(var(--sat) + 10%), 80%);
     background-color: #fff;
+    width: 100%;
 }
 
 img {}
-
+.imageLeft, .imageRight, .imageCenter{
+    display: grid;
+    justify-content: center;
+    flex-direction: row;
+    gap: 10px;
+    grid-template-columns: 1fr;
+}
+.imageRight > label, .imageLeft > label, .imageCenter > label{
+    text-align: center;
+    margin: auto;
+}
+.imageRight > img, .imageLeft > img{
+    margin: auto;
+    width: 100%;
+}
 .imageLeft {
     float: left;
     margin-right: 16px;
@@ -141,10 +167,29 @@ img {}
     margin-left: 16px;
     margin-top: 8px;
 }
-
+.imageFull {
+    width: 100%;
+    margin: 0;
+}
+.imageCenter {
+    display: grid;
+    justify-content: center;
+    flex-direction: row;
+    gap: 10px;
+}
+.imageCenter > img{
+    margin: auto;
+}
+label{
+    width: 100%;
+    text-align: center;
+    font-style: italic;
+    color: hsl(var(--hue), calc(var(--sat) * 0.8), calc(var(--lig) + 70%));
+    font-size: 0.9em;
+    display: inline-block
+}
 .inset {
     padding: 0 1em;
-    mix-blend-mode: luminosity;
-    border: 1px solid #fff;
-    background-color: #aaa3;
+    border: 1px solid hsl(var(--hue), calc(var(--sat) * 0.8), calc(var(--lig) + 50%));
+    background: hsla(var(--hue), calc(var(--sat) * 0.6), calc(var(--lig) + 30%), 0.3) ;
 }
