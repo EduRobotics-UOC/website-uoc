@@ -76,41 +76,67 @@
 
     <section>
         <img src="img/screw.png" id="screw-tleft"> <img src="img/screw.png" id="screw-topright">
-            <h2><img src="img/gear.png" id="gear">
-                SUBSCRIBE TO OUR NEWSLETTER! <img src="img/gear.png" id="gear">
-                <hr size="2" color="black">
-            </h2>
+        <h2><img src="img/gear.png" id="gear">
+            SUBSCRIBE TO OUR NEWSLETTER! <img src="img/gear.png" id="gear">
+            <hr size="2" color="black">
+        </h2>
         <form id="subscribe-form">
             <p><input type="email" name="email" placeholder="Το email σου" required> <button
                     type="submit">Εγγραφή</button>
-            <br> Δες την <a href="https://www.csd.uoc.gr/index.jsp?custom=persdata&openmenu=demoAcc5&lang=gr">πολιτική απορρήτου</a>.</p>
+                <br> Δες την <a
+                    href="https://www.csd.uoc.gr/index.jsp?custom=persdata&openmenu=demoAcc5&lang=gr">πολιτική
+                    απορρήτου</a>.
+            </p>
             <p><label>
                     <input type="checkbox" required>
-                    Συμφωνώ να λαμβάνω emails.
+                    Συμφωνώ να λαμβάνω emails σχετικά με το Newsletter της ομάδας μας.
                 </label>
             </p>
             <p id="form-msg"></p>
         </form>
+        <img src="img/screw.png" id="screw-bleft" style="transform: rotate(80deg);"> <img src="img/screw.png"
+            id="screw-bottomright">
     </section>
 
+    <div id="popup" class="popup hidden">
+        <div class="popup-box">
+            <div id="popup-spinner" class="spinner"></div>
+            <p id="popup-text"></p>
+            <button id="popup-close" class="hidden" type="button">OK</button>
+        </div>
+    </div>
+
     <script>
-        const URL = "https://script.google.com/macros/s/AKfycbwVbZt5Dl5b8qdpdYMv-_SGv6Q3TyTEhgjOyyBOO9_UmNHy-uobAxFQOMRTvnWGjY_amQ/exec";
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwVbZt5Dl5b8qdpdYMv-_SGv6Q3TyTEhgjOyyBOO9_UmNHy-uobAxFQOMRTvnWGjY_amQ/exec";
         const form = document.getElementById("subscribe-form");
-        const msg = document.getElementById("form-msg");
+        const popup = document.getElementById("popup");
+        const popupText = document.getElementById("popup-text");
+        const popupSpinner = document.getElementById("popup-spinner");
+        const popupClose = document.getElementById("popup-close");
+
+        function showPopup(text, { loading = false } = {}) {
+            popupText.textContent = text;
+            popupSpinner.classList.toggle("hidden", !loading);
+            popupClose.classList.toggle("hidden", loading);
+            popup.classList.remove("hidden");
+        }
+
+        popupClose.addEventListener("click", () => popup.classList.add("hidden"));
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
+            showPopup("Παρακαλώ περιμένετε…", { loading: true });
+
             try {
-                await fetch(URL, {
+                await fetch(SCRIPT_URL, {
                     method: "POST",
                     mode: "no-cors",
                     body: new URLSearchParams({ email: form.email.value })
                 });
-                msg.textContent = "Η εγγραφή ολοκληρώθηκε! Ευχαριστούμε :)";
+                showPopup("Η εγγραφή ολοκληρώθηκε! Ευχαριστούμε :)");
                 form.reset();
             } catch (err) {
-                //να γινει pop-up ισως
-                msg.textContent = "Κάτι πήγε στραβά, δοκίμασε ξανά.";
+                showPopup("Κάτι πήγε στραβά, δοκιμάστε ξανά.");
             }
         });
     </script>
