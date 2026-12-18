@@ -447,6 +447,7 @@ html {
 
 /* Φόρμα: μεγαλύτερο input και κουμπί */
 #subscribe-form input[type="email"] {
+    font-family: "Play", sans-serif;
     font-size: 1.2rem;
     padding: 16px 20px;
     width: 100%;
@@ -457,11 +458,14 @@ html {
 }
 
 #subscribe-form button[type="submit"] {
+    font-family: "Play", sans-serif;
+    margin-left: 30px;
     font-size: 1.2rem;
     padding: 16px 32px;
-    border: none;
     border-radius: 10px;
     cursor: pointer;
+    background-color: #98bded;
+    border: 1px solid #000000;
 }
 
 /* Popup */
