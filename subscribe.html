@@ -74,30 +74,24 @@
         <a href="newsletter.html">Newsletter</a>
     </nav>
 
-    <section>
+    <section style="height: fit-content;">
         <img src="img/screw.png" id="screw-tleft"> <img src="img/screw.png" id="screw-topright">
         <h2><img src="img/gear.png" id="gear">
             SUBSCRIBE TO OUR NEWSLETTER! <img src="img/gear.png" id="gear">
             <hr size="2" color="black">
         </h2>
-        <form id="subscribe-form">
-            <p>
-                <input type="email" name="email" placeholder="Το email σου" required>
-            </p>
-
-            <p>
-                <label class="consent">
-                    <input type="checkbox" required>
-                    <span>Συμφωνώ να λαμβάνω emails σχετικά με το Newsletter της ομάδας.</span>
-                </label>
-            </p>
-            <p style="margin-top: -20px;"><small style="display:block; font-size:0.85rem; opacity:0.8; margin-bottom:4px;">
-                Δες την
-                <a href="https://www.csd.uoc.gr/index.jsp?custom=persdata&openmenu=demoAcc5&lang=gr">πολιτική
-                    απορρήτου</a>.
+        <form id="subscribe-form" style="text-align: center; display: grid; gap: 1em;">
+            <input type="email" name="email" placeholder="Το email σου" required style="margin: auto;">
+            <label class="consent">
+                <input type="checkbox" required>
+                <span>Συμφωνώ να λαμβάνω emails σχετικά με το Newsletter της ομάδας.</span>
+            </label>
+            
+            <small style="display:block; font-size:0.85rem; opacity:0.8; margin: auto;">
+                Δες την <a href="https://www.csd.uoc.gr/index.jsp?custom=persdata&openmenu=demoAcc5&lang=gr">πολιτική απορρήτου</a>.
             </small>
-            <button type="submit">Εγγραφή</button></p>
-            <p id="form-msg"></p>
+            <button type="submit">Εγγραφή</button>
+            
         </form>
         <img src="img/screw.png" id="screw-bleft" style="transform: rotate(80deg);"> <img src="img/screw.png"
             id="screw-bottomright">
