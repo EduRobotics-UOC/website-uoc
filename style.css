@@ -465,6 +465,18 @@ html {
     cursor: pointer;
     background-color: #98bded;
     border: 1px solid #000000;
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+}
+button{
+    font-family: "Play", sans-serif;
+    font-size: 1.2rem;
+    padding: 16px 32px;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #98bded;
+    border: 1px solid #000000;
 }
 
 /* Popup */
