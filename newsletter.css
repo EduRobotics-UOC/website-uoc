@@ -293,6 +293,16 @@ html {
     color: var(--blue-soft);
 }
 
+/* τίτλοι κεφαλαίων */
+.nl-issue h3.nl-chapter {
+    margin-top: 40px;
+    font-size: 1.45rem;
+}
+
+.nl-issue .nl-rule + .nl-block > h3.nl-chapter {
+    margin-top: 0;
+}
+
 .nl-steps,
 .nl-news,
 .nl-next ul {
