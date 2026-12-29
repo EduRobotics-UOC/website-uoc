@@ -40,7 +40,7 @@ main {
     max-width: 1000px;
     margin: auto;
     font-weight: 400;
-    backdrop-filter: saturate(250%) hue-rotate(15deg);
+    backdrop-filter: saturate(250%) hue-rotate(15deg) blur(10px);
 }
 
 h2 {
@@ -192,4 +192,41 @@ label{
     padding: 0 1em;
     border: 1px solid hsl(var(--hue), calc(var(--sat) * 0.8), calc(var(--lig) + 50%));
     background: hsla(var(--hue), calc(var(--sat) * 0.6), calc(var(--lig) + 30%), 0.3) ;
+}
+
+.assetsRight{
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100%;
+    z-index: -2;
+}
+.assetsLeft{
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    z-index: -2;
+}
+.mirror{
+    transform: rotateY(180deg);
+}
+.autocolor{
+    filter: hue-rotate(calc(var(--hue) * 1deg)) saturate(var(--sat));
+}
+
+
+@media(max-width: 600px){
+    h2, h3{
+        text-align: center;
+    }
+    .imageRight, .imageLeft, .imageCenter{
+        width: 100% !important;
+    }
+    .imageCenter > img{
+        width: 100% !important;
+    }
+    main{
+        padding: 30px;   
+    }
 }

@@ -235,6 +235,9 @@ img#insta {
     h2 {
         font-size: 1.2em;
     }
+    img#divide {
+        display: none;
+    }
 }
 
 html {
@@ -529,7 +532,6 @@ button{
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }
-
 @keyframes spin {
     to {
         transform: rotate(360deg);
