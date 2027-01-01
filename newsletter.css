@@ -2,6 +2,7 @@
 
 :root {
     --hue: 200;
+    --huedif: 0;
     --sat: 35%;
     --satdif: -0%;
     --lig: 15%;
@@ -20,7 +21,8 @@ body {
             var(--sat),
             var(--lig)
         ),
-        hsl(var(--hue),
+        hsl(
+            calc(var(--hue) + var(--huedif)),
             calc(var(--sat) + var(--satdif)),
             calc(var(--lig) + var(--ligdif))
         )
@@ -214,7 +216,17 @@ label{
 .autocolor{
     filter: hue-rotate(calc(var(--hue) * 1deg)) saturate(var(--sat));
 }
-
+.imageLeftFull{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 15px;
+}
+.imgFramed{
+    border-radius: 2px;
+    border: 1px hsl(var(--hue), calc(var(--sat) + 10%), 80%);
+    box-shadow: 0 0 10px 10px #0003;
+}
 
 @media(max-width: 600px){
     h2, h3{

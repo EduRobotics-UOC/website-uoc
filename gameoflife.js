@@ -84,8 +84,8 @@ function stopSimulation() {
     running = false;
 }
 
-function updateStartStopButton() {
-    startStopBtn.textContent = running ? "Stop" : "Start";
+function updateStartStopButton(state = running) {
+    startStopBtn.textContent = state ? "Stop" : "Start";
 }
 
 startStopBtn.addEventListener("click", () => {
@@ -95,13 +95,16 @@ running = !running;
     updateStartStopButton();
 });
     
-    resetBtn.addEventListener("click", () => {
+resetBtn.addEventListener("click", () => {
+    resetCanvas();
+});
+function resetCanvas() {
     running = false;
     stopSimulation();
     grid = emptyGrid();
     draw();
     updateStartStopButton();
-});
+}
 
 // Κλικ σε κύτταρο: αν είναι ζωντανό σβήνει, αν είναι νεκρό ανάβει.
 canvas.addEventListener("click", (event) => {
@@ -121,13 +124,18 @@ updateStartStopButton();
 
 window.addEventListener('keydown', (event) => {
   // Check for the Spacebar using event.code (recommended) or event.key
+  if (event.code === 'KeyR') {
+    resetCanvas();
+  }
   if (event.code === 'Space') {
     // Optional: Prevent the default browser behavior (scrolling down the page)
     event.preventDefault(); 
     if (running) {
         stopSimulation();
+        updateStartStopButton(false);
     }else{
         startSimulation();
+        updateStartStopButton(true);
     }
   }
 });
